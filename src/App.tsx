@@ -600,7 +600,7 @@ export default function App() {
 
     // 2. 建立並寫入 "KPI" 數據驗證工作表 (用於對帳比對與公式驗證)
     const kpiSheetData: CellValue[][] = [
-      ["GAI 銷售日報二次分析 - 數據核對驗證指標表 (Gigi 智慧提供)"],
+      ["GAI 銷售日報二次分析 - 數據核對驗證指標表 (TORO 智慧提供)"],
       [`清洗原始檔案名稱: ${fileName}`],
       [`匯出執行時間: ${yyyy}/${mm}/${dd} ${hh}:${nn}:${ss}`],
       [],
@@ -615,7 +615,7 @@ export default function App() {
       ["產品維度", "不重複產品數", kpis.uniqueProductsCount, `Office365適用: =ROWS(UNIQUE(FILTER(Data!${kpis.prodIdColLetter}2:${kpis.prodIdColLetter}${kpis.cleanedRowsCount + 1}, Data!${kpis.prodIdColLetter}2:${kpis.prodIdColLetter}${kpis.cleanedRowsCount + 1}<>"")))`],
       ["業務維度", "不重複業務數", kpis.uniqueSalesCount, `Office365適用: =ROWS(UNIQUE(FILTER(Data!${kpis.salesColLetter}2:${kpis.salesColLetter}${kpis.cleanedRowsCount + 1}, Data!${kpis.salesColLetter}2:${kpis.salesColLetter}${kpis.cleanedRowsCount + 1}<>"")))`],
       [],
-      ["💡 Gigi 助教的 Excel 核對對帳指引："],
+      ["💡 TORO 助教的 Excel 核對對帳指引："],
       ["1. 本活頁簿包含兩個工作表：【Data】與【KPI】。"],
       ["2. 當您將【Data】工作表拿去建立樞紐分析表時，請務必比對樞紐的總計金額是否與上述指標完全一致。"],
       ["3. 所有『合計/小計列』皆已排除，利用上述公式可 100% 準確核對，防止重複計算。"]
@@ -648,7 +648,7 @@ export default function App() {
           </div>
           <div className="flex items-center gap-2 bg-indigo-900/50 px-4 py-2 rounded-full border border-indigo-500/30">
             <span className="w-2.5 h-2.5 bg-emerald-400 rounded-full animate-ping"></span>
-            <span className="text-xs font-medium text-indigo-100">Gigi 助教正在線上協助您 💖</span>
+            <span className="text-xs font-medium text-indigo-100">TORO 助教正在線上協助您 💖</span>
           </div>
         </div>
       </header>
@@ -660,7 +660,7 @@ export default function App() {
             Gi
           </div>
           <div>
-            <h4 className="font-semibold text-indigo-900">嗨！我是你的 GAI 輔助學習助教 Gigi 💖</h4>
+            <h4 className="font-semibold text-indigo-900">嗨！我是輔助你的助教 TORO 💖</h4>
             <p className="text-sm text-slate-600 mt-1 leading-relaxed">
               永遠記得我們的最高指導原則：<strong className="text-indigo-700">「先診斷，再自動化。」</strong><br />
               依您的要求，我們進行了全面升級！現在洗乾淨的明細工作表會一律命名為 <strong className="text-emerald-700">`Data`</strong>；並且新增了獨立的 <strong className="text-indigo-700">`KPI` 核對工作表</strong>。
@@ -726,7 +726,7 @@ export default function App() {
           </div>
         </div>
 
-        {/* 如果資料已解析，顯示 KPI 看板與 Gigi 的診斷表 */}
+        {/* 如果資料已解析，顯示 KPI 看板與 TORO 的診斷表 */}
         {diagnostics && kpis && (
           <div className="space-y-8 animate-fadeIn">
             
@@ -781,7 +781,7 @@ export default function App() {
                     <span>對帳 100% 成功！清洗後金額完全相符。</span>
                   ) : (
                     <span>
-                      ⚠️ 差額 ${diagnostics.diffAmount.toLocaleString()}。這代表原 ERP 自帶的小計公式有漏計（如王業務小計），Gigi 幫您精準抓實了！
+                      ⚠️ 差額 ${diagnostics.diffAmount.toLocaleString()}。這代表原 ERP 自帶的小計公式有漏計（如王業務小計），TORO 幫您精準抓實了！
                     </span>
                   )}
                 </div>
@@ -816,7 +816,7 @@ export default function App() {
             <div className="bg-gradient-to-r from-indigo-50 to-sky-50 rounded-xl border border-indigo-100 p-6 shadow-sm">
               <div className="flex items-center gap-2 mb-4 text-indigo-950 font-bold text-base">
                 <Layers className="w-5 h-5 text-indigo-600" />
-                <h3>Gigi 助教的「Excel 二次驗證公式速查」</h3>
+                <h3>TORO 助教的「Excel 二次驗證公式速查」</h3>
               </div>
               <p className="text-xs text-slate-600 mb-4">
                 當您下載活頁簿後，明細資料已完美收納至 <span className="bg-emerald-100 text-emerald-800 px-1 py-0.5 rounded font-mono font-bold">Data</span> 工作表，核對指標則位於 <span className="bg-indigo-100 text-indigo-800 px-1 py-0.5 rounded font-mono font-bold">KPI</span> 工作表。您可以使用下方公式快速驗證！
@@ -887,12 +887,12 @@ export default function App() {
               </div>
             </div>
 
-            {/* Gigi 的 報表問題診斷表 (MANDATORY) */}
+            {/* TORO 的 報表問題診斷表 (MANDATORY) */}
             <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
               <div className="bg-slate-900 text-white py-4 px-6 flex justify-between items-center">
                 <div className="flex items-center gap-2">
                   <Sparkles className="w-5 h-5 text-emerald-400" />
-                  <h3 className="font-semibold text-lg">Gigi 助教的「報表問題診斷與修復表」</h3>
+                  <h3 className="font-semibold text-lg">TORO 助教的「報表問題診斷與修復表」</h3>
                 </div>
                 <span className="text-xs bg-indigo-900 text-indigo-200 py-1 px-2.5 rounded font-mono">先診斷，再自動化</span>
               </div>
@@ -904,7 +904,7 @@ export default function App() {
                       <th className="py-3 px-4 font-semibold">問題類型</th>
                       <th className="py-3 px-4 font-semibold">問題描述 (ERP壞排版)</th>
                       <th className="py-3 px-4 font-semibold">對分析之影響</th>
-                      <th className="py-3 px-4 font-semibold">Gigi 智慧修復方式</th>
+                      <th className="py-3 px-4 font-semibold">TORO 智慧修復方式</th>
                       <th className="py-3 px-4 font-semibold">使用工具</th>
                       <th className="py-3 px-4 font-semibold">檢核狀態</th>
                     </tr>
@@ -1116,11 +1116,11 @@ export default function App() {
           </div>
         )}
 
-        {/* 費曼學習教室：Gigi 助教的職場課 */}
+        {/* 費曼學習教室：TORO 的教學 */}
         <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
           <div className="bg-gradient-to-r from-indigo-900 to-indigo-950 text-white py-4 px-6 flex items-center gap-2">
             <BookOpen className="w-5 h-5 text-indigo-400" />
-            <h3 className="font-semibold text-lg">Gigi 的「費曼學習教室」：一秒搞懂報表二次分析</h3>
+            <h3 className="font-semibold text-lg">TORO 的「費曼學習教室」：一秒搞懂報表二次分析</h3>
           </div>
           
           <div className="border-b border-slate-200 bg-slate-50 flex">
@@ -1210,7 +1210,7 @@ export default function App() {
                   <li>好不容易做完樞紐，卻發現加總出來的金額跟原廠報表對不上，不知道是手動複製錯了，還是哪裡多刪了明細。</li>
                 </ol>
                 <div className="bg-emerald-50 border-l-4 border-emerald-500 p-4 rounded-r-lg mt-4">
-                  <h5 className="font-bold text-emerald-900">💡 使用 Gigi 的清洗工具：</h5>
+                  <h5 className="font-bold text-emerald-900">💡 使用 TORO 的清洗工具：</h5>
                   <p className="text-emerald-800 mt-1">
                     只需要一秒鐘！我們同時提供「對帳版本」與「樞紐專用明細」，透過對帳狀態機自動核實原廠總金額。原本要耗費 3 小時的手工勞動，現在僅需 3 秒鐘即可完美匯入 Excel 樞紐分析。
                   </p>
@@ -1248,7 +1248,7 @@ export default function App() {
           >
             <div className="flex items-center gap-2 font-semibold">
               <AlertCircle className="w-5 h-5 text-indigo-600" />
-              <span>遇到報表「出錯、跑不出來、格式跑掉」？點此查看 Gigi 偵錯指南</span>
+              <span>遇到報表「出錯、跑不出來、格式跑掉」？點此查看 TORO 偵錯指南</span>
             </div>
             {isDebugOpen ? <ChevronUp className="w-5 h-5" /> : <ChevronDown className="w-5 h-5" />}
           </button>
@@ -1263,7 +1263,7 @@ export default function App() {
                       <th className="py-2.5 px-4 font-semibold">優先順序</th>
                       <th className="py-2.5 px-4 font-semibold">可能原因</th>
                       <th className="py-2.5 px-4 font-semibold">判斷依據</th>
-                      <th className="py-2.5 px-4 font-semibold">Gigi 建議修正方式</th>
+                      <th className="py-2.5 px-4 font-semibold">TORO 建議修正方式</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100 text-slate-600">
@@ -1277,7 +1277,7 @@ export default function App() {
                       <td className="py-3 px-4 font-bold text-indigo-600">2</td>
                       <td className="py-3 px-4 font-semibold text-slate-800">小計列沒有被完全清除</td>
                       <td className="py-3 px-4">ERP 輸出的小計不叫「小計」，叫「SubTotal」或「客戶結算」。</td>
-                      <td className="py-3 px-4">清洗器的篩選引擎已對「小計、合計、總計、total」進行全不分大小寫匹配。若仍有殘留，請點擊聯絡 Gigi 擴充特徵字庫。</td>
+                      <td className="py-3 px-4">清洗器的篩選引擎已對「小計、合計、總計、total」進行全不分大小寫匹配。若仍有殘留，請點擊聯絡 TORO 擴充特徵字庫。</td>
                     </tr>
                     <tr>
                       <td className="py-3 px-4 font-bold text-indigo-600">3</td>
@@ -1297,9 +1297,9 @@ export default function App() {
       {/* 頁腳與 AI 風險提示 */}
       <footer className="bg-slate-900 text-slate-400 py-8 px-6 mt-12 border-t border-slate-800">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4 text-xs">
-          <p>© 2026 Gigi 銷售日報清洗助理. All rights reserved.</p>
+          <p>© 2026 TORO 銷售日報清洗助理. All rights reserved.</p>
           <div className="bg-slate-800 text-amber-200 border border-amber-800/50 p-3 rounded-lg max-w-lg leading-normal">
-            ⚠️ <strong className="text-amber-100">Gigi 助教提醒</strong>：AI 產生的公式與程式碼請務必人工抽樣測試 (比對筆數、金額)。請確認未上傳真實且未經匿名化的機密個資或商業數據。
+            ⚠️ <strong className="text-amber-100">TORO 助教提醒</strong>：AI 產生的公式與程式碼請務必人工抽樣測試 (比對筆數、金額)。請確認未上傳真實且未經匿名化的機密個資或商業數據。
           </div>
         </div>
       </footer>
